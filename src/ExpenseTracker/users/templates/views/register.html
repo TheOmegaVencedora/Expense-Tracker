@@ -1,0 +1,78 @@
+{% load widget_tweaks %}
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Page</title>
+   <!-- <link rel="stylesheet" href="static.css/style.css"> -->
+</head>
+<body>
+<div class="container">
+  <div class="row"><img src="" id="imageAsBackground" alt="" /></div>
+  <div class="row align-items-center justify-content-center" style="height:100vh;">
+    <div class="col-sm-12 col-md-8 col-lg-6 col-xl-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="form-icon">
+            <div class="icon-holder">
+              <i class="fa-2x fa-solid fa-user-plus text-light" style="margin-top: 5px;"></i>
+            </div>
+          </div>
+          <h3 class="text-center">REGISTER</h3>
+          <form id="registerForm" method="post">
+            {% csrf_token %}
+            <div class="form-floating mb-3">
+              <label for="userInput">First Name</label>
+              {{registerForm.first_name|add_class:"form-control"}}
+              {% if registerForm.first_name.errors %}
+                <div class = "text-danger">{{registerForm.first_name.errors}}</div>
+              {% endif %}
+            </div>
+            <div class="form-floating mb-3">
+              <label for="emailInput">Last Name</label>
+              {{registerForm.last_name|add_class:"form-control"}}
+              {% if registerForm.last_name.errors %}
+                <div class = "text-danger">{{registerForm.last_name.errors}}</div>
+              {% endif %}
+            </div>
+            <div class="form-floating mb-3">
+              <label for="nameInput">Name</label>
+              {{registerForm.username|add_class:"form-control"}}
+              {% if registerForm.username.errors %}
+                <div class = "text-danger">{{registerForm.username.errors}}</div>
+              {% endif %}
+            </div>
+            <div class="form-floating mb-3">
+              <label for="passwordInput">Password</label>
+              {{registerForm.password1|add_class:"form-control"}}
+              {% if registerForm.password1.errors %}
+                <div class = "text-danger">{{registerForm.password1.errors}}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-floating mb-3">
+              <label for="passwordInput">Confirm Password</label>
+              {{registerForm.password2|add_class:"form-control"}}
+              {% if registerForm.password2.errors %}
+                <div class = "text-danger">{{registerForm.password2.errors}}</div>
+              {% endif %}
+            </div>
+
+
+            <div class="text-center mb-5">
+              <button class="btn btn-outline-primary" type="submit">REGISTER</button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          <button class="btn btn-sm btn-primary radius" data-bs-toggle="modal" data-bs-target="#staticBackdrop">See List of Accounts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+</body>
+</html>

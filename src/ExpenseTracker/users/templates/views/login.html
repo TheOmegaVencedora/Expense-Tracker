@@ -1,0 +1,68 @@
+{% load widget_tweaks %}
+<html lang="en" 
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <!--<link rel="stylesheet" href="static.css/style.css"> -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/fontawesome.min.css" integrity="sha384-NvKbDTEnL+A8F/AA5Tc5kmMLSJHUO868P+lDtTpJIeQdGYaUIuLr4lVGOEA1OcMy" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+  <div class="row"><img src="" id="imageAsBackground" alt="" /></div>
+  <div class="row align-items-center justify-content-center" style="height:100vh;">
+    <div class="col-sm-12 col-md-8 col-lg-6 col-xl-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="form-icon">
+            <div class="icon-holder">
+              <i class="fa-2x fa-solid fa-user-plus text-light" style="margin-top: 5px;"></i>
+            </div>
+          </div>
+          <h3 class="text-center">Login</h3>
+          <form action="#" method="POST">
+            {% csrf_token %}
+
+            <div class="form-floating mb-3">
+              <label for="userInput">Username</label>
+              {{loginForm.username|add_class:"form-control"}}
+              {% if loginForm.username.errors %}
+                <div class="text-danger">
+                  {{loginForm.username.errors}}
+                </div>
+              {% endif %}
+              
+            </div>
+            <div class="form-floating mb-3">
+              <label for="passwordInput">Password</label>
+              {{loginForm.password|add_class:"form-control"}}
+              {% if loginForm.password.errors %}
+                <div class="text-danger">
+                  {{loginForm.password.errors}}
+                </div>
+              {% endif %}
+            </div>
+            <br><br>
+            <a href={% url "register" %}>Register</a>
+            <br><br>
+
+            <div class="text-center mb-5">
+              <button class="btn btn-outline-primary" type="submit">Login</button>
+            </div>
+
+
+
+          </form>
+        </div>
+
+
+        <div class="card-footer text-center">
+          <button class="btn btn-sm btn-primary radius" data-bs-toggle="modal" data-bs-target="#staticBackdrop">See List of Accounts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
